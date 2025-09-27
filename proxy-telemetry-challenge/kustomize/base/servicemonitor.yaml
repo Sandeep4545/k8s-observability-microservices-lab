@@ -1,0 +1,11 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: proxy-metrics
+  namespace: observability
+spec:
+  selector:
+    matchLabels: { app: otel-ebpf-probe }
+  endpoints:
+  - port: metrics
+    interval: 15s

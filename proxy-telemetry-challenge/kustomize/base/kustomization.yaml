@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: crawlers
+
+resources:
+  - namespace.yaml
+  - daemonset.yaml
+  - deployment.yaml
+  - configmap.yaml
+  - service.yaml
+  - servicemonitor.yaml
+
+images:
+  - name: synthetic-crawler
+    newName: ghcr.io/sandeep4545/synthetic-crawler
+    newTag: latest
+  - name: otel-ebpf-probe
+    newName: ghcr.io/sandeep4545/otel-ebpf-probe
+    newTag: latest

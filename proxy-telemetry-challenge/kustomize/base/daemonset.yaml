@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: otel-ebpf-probe
+spec:
+  selector:
+    matchLabels: { app: otel-ebpf-probe }
+  template:
+    metadata:
+      labels: { app: otel-ebpf-probe }
+    spec:
+      hostNetwork: true
+      containers:
+      - name: probe
+        image: otel-ebpf-probe
+        securityContext:
+          capabilities: { add: ["NET_ADMIN", "SYS_ADMIN"] }
+        env:
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: "http://otel-collector.observability.svc.cluster.local:4317"

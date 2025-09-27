@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: proxy-vendor-map
+data:
+  proxy-vendors.csv: |
+    10.96.100.10,vendor-a
+    10.96.100.11,vendor-b
+    10.96.100.12,vendor-c
